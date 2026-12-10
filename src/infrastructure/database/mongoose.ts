@@ -1,0 +1,1 @@
+export { getMongooseConnection } from "./connection";
