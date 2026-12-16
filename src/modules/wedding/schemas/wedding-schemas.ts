@@ -8,3 +8,10 @@ export const createWeddingSchema = z.object({
 });
 
 export type CreateWeddingInput = z.infer<typeof createWeddingSchema>;
+
+export const updateWeddingSchema = createWeddingSchema.partial().refine(
+  (value) => Object.keys(value).length > 0,
+  "Provide at least one wedding field to update.",
+);
+
+export type UpdateWeddingInput = z.infer<typeof updateWeddingSchema>;

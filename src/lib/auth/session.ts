@@ -72,12 +72,12 @@ export async function getCurrentUser() {
     return null;
   }
 
-  const user = await UserModel.findById(session.userId).select("name email").lean();
-  if (!user) {
+  const user = await UserModel.findById(session.userId).select("name email emailId").lean();
+  if (!user || !(user.email ?? user.emailId)) {
     return null;
   }
 
-  return { id: user._id.toString(), name: user.name, email: user.email };
+  return { id: user._id.toString(), name: user.name ?? "", email: user.email ?? user.emailId! };
 }
 
 export { SESSION_COOKIE_NAME };

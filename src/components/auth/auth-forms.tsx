@@ -6,7 +6,7 @@ import { Eye, EyeOff } from "lucide-react";
 
 type AuthMode = "login" | "register";
 
-export function AuthForm({ mode, redirectTo }: { mode: AuthMode; redirectTo?: string }) {
+export function AuthForm({ mode, redirectTo, inviteToken }: { mode: AuthMode; redirectTo?: string; inviteToken?: string }) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -34,9 +34,14 @@ export function AuthForm({ mode, redirectTo }: { mode: AuthMode; redirectTo?: st
       return;
     }
 
+    const invitationPath = inviteToken ? `/join/${encodeURIComponent(inviteToken)}` : undefined;
     if (mode === "register") {
-      window.location.href = "/onboarding";
+      window.location.href = invitationPath ?? "/onboarding";
     } else {
+      if (invitationPath) {
+        window.location.href = invitationPath;
+        return;
+      }
       const weddingResponse = await fetch("/api/weddings/current", { credentials: "include" });
       window.location.href = weddingResponse.ok ? redirectTo ?? "/dashboard" : "/onboarding";
     }
@@ -132,13 +137,13 @@ export function WeddingOnboardingForm() {
   );
 }
 
-export function LogoutButton() {
+export function LogoutButton({ redirectTo = "/login" }: { redirectTo?: string }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   async function handleLogout() {
     setIsSubmitting(true);
     await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
-    window.location.href = "/login";
+    window.location.href = redirectTo;
   }
 
   return (

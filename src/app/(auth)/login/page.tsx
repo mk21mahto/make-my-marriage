@@ -2,8 +2,8 @@ import Link from "next/link";
 import { AuthForm } from "@/components/auth/auth-forms";
 import { getSafeLoginRedirect } from "@/lib/auth/redirect";
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
-  const { next } = await searchParams;
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; invite?: string }> }) {
+  const { next, invite } = await searchParams;
   const redirectTo = getSafeLoginRedirect(next);
 
   return (
@@ -12,7 +12,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#a1847f]">Make My Marriage</p>
         <h1 className="mt-4 font-serif text-4xl text-[#54192d]">Welcome back</h1>
         <p className="mt-3 text-sm leading-6 text-[#716560]">Sign in to continue planning your wedding with your family.</p>
-        <div className="mt-8"><AuthForm mode="login" redirectTo={redirectTo} /></div>
+        <div className="mt-8"><AuthForm mode="login" redirectTo={redirectTo} inviteToken={invite} /></div>
         <p className="mt-7 text-center text-sm text-[#716560]">
           New here? <Link className="font-semibold text-[#702f43] hover:underline" href="/register">Create an account</Link>
         </p>

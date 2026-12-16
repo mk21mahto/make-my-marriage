@@ -12,7 +12,7 @@ This is a progress record, not a replacement for the product, system, API, or da
 
 **Overall phase:** Authentication foundation and initial dashboard experience
 
-**Current state:** The application scaffold, authentication/session foundation, wedding onboarding, canonical current-wedding API, and authenticated dashboard homepage are in place. Backend dashboard data integration and the remaining wedding modules are not implemented yet.
+**Current state:** The application scaffold, authentication/session foundation, wedding onboarding, editable wedding settings, Admin invitation flow, canonical current-wedding API, and authenticated dashboard homepage are in place. Backend dashboard data integration and the remaining wedding modules are not implemented yet.
 
 ## Completed Milestones
 
@@ -76,7 +76,24 @@ Implemented the first authenticated vertical slice:
 
 **API routes:** `/api/auth/register`, `/api/auth/login`, `/api/auth/logout`, `/api/auth/me`, `/api/weddings`, `/api/weddings/current`
 
-**Notes:** MongoDB configuration is required to exercise the flow. Existing legacy wedding records are read with compatibility fallbacks; new records use the documented schema. Password recovery, membership invitations, and role-management screens remain future milestones.
+**Notes:** MongoDB configuration is required to exercise the flow. Existing legacy wedding records are read with compatibility fallbacks; new records use the documented schema. Password recovery, invitation acceptance, and full role-management screens remain future milestones.
+
+### 4. Wedding settings and member invitations
+
+**Status:** Complete — initial backend and UI implementation
+
+- Added the overview Edit wedding action and `/settings` edit screen.
+- Added `PATCH /api/weddings/current` for Admin and Manager workspace updates.
+- Added the Admin-only `/settings/members` invitation screen.
+- Added `POST /api/members/invitations` with role validation, hashed expiring tokens, duplicate pending-invitation protection, and manually shareable links.
+- Activated Resend delivery with HTML/text invitation emails and safe cleanup when delivery fails.
+- Added invitation history tracking with pending, accepted, and revoked statuses, roles, sent dates, and expiry dates.
+- Added Admin-only invitation deletion, recorded as `revoked` to preserve the audit history.
+- Added public invitation lookup and authenticated acceptance at `/join/:token`; local development invitation URLs now use the active request origin.
+- Added signup/login handoff from invitation links, including invited-email matching and token preservation through logout.
+- Removed locale-dependent invitation dates that caused hydration mismatches.
+
+**Notes:** Invitation acceptance requires the recipient to log in with the invited email address before accepting. Email delivery remains configured through Resend.
 
 ## Verification
 
@@ -88,6 +105,7 @@ The dashboard implementation was verified with:
 - Browser rendering check at `/dashboard`: passed.
 - Automated tests: authentication schema unit tests pass; broader integration and end-to-end coverage is still pending.
 - Authentication hardening tests: safe and unsafe login redirect cases are covered; 6 unit tests pass.
+- Latest implementation verification: TypeScript typecheck, targeted ESLint, and 6 unit tests pass.
 
 For the authentication milestone, targeted TypeScript and ESLint checks passed, and the production build passed. The build no longer emits duplicate-index warnings for the new auth schemas.
 

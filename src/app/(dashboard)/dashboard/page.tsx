@@ -121,7 +121,7 @@ export default async function DashboardPage() {
           </nav>
 
           <div className="space-y-1">
-            <a className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-[#716560] hover:bg-[#f8f3ef]" href="/dashboard/settings">
+            <a className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-[#716560] hover:bg-[#f8f3ef]" href="/settings">
               <Settings size={18} />
               Settings
             </a>
@@ -162,7 +162,10 @@ export default async function DashboardPage() {
                   <MapPin size={16} /> Udaipur, Rajasthan <span className="text-[#c7b7b0]">•</span> 18–21 February 2027
                 </p>
               </div>
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-3">
+                <a className="rounded-xl border border-[#d9c7c1] px-4 py-3 text-sm font-semibold text-[#702f43] hover:bg-[#fffefd]" href="/settings">
+                  Edit wedding
+                </a>
                 <a className="rounded-xl border border-[#d9c7c1] px-4 py-3 text-sm font-semibold text-[#702f43] hover:bg-[#fffefd]" href="/dashboard/events">
                   View events
                 </a>
