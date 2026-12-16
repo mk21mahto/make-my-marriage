@@ -8,11 +8,11 @@ This is a progress record, not a replacement for the product, system, API, or da
 
 ## Current Status
 
-**Last updated:** 2026-12-15
+**Last updated:** 2026-12-16
 
-**Overall phase:** Foundation and initial dashboard experience
+**Overall phase:** Authentication foundation and initial dashboard experience
 
-**Current state:** The application scaffold is in place and the authenticated dashboard homepage has been built as a design-aligned static experience. Backend dashboard integration is not implemented yet.
+**Current state:** The application scaffold, authentication/session foundation, wedding onboarding, canonical current-wedding API, and authenticated dashboard homepage are in place. Backend dashboard data integration and the remaining wedding modules are not implemented yet.
 
 ## Completed Milestones
 
@@ -50,6 +50,34 @@ The `/dashboard` homepage now includes only the dashboard fields supported by th
 
 **Notes:** The homepage currently uses static sample data. It is ready to be connected to `GET /api/dashboard` once the dashboard service and API route are implemented.
 
+### 3. Authentication and wedding workspace onboarding
+
+**Status:** Complete — initial backend and UI implementation
+
+Implemented the first authenticated vertical slice:
+
+- User registration with Argon2 password hashing.
+- Login and logout endpoints.
+- Server-managed sessions using HTTP-only cookies.
+- HMAC-hashed session tokens stored in MongoDB.
+- Current-user endpoint.
+- Wedding creation endpoint.
+- Current-wedding lookup scoped through membership.
+- Automatic `admin` membership for the wedding creator.
+- Registration, login, and wedding onboarding forms.
+- Cookie-based middleware gating for protected dashboard routes.
+- Dashboard-level session and wedding membership checks.
+- Legacy `emailId` account lookup compatibility and canonical wedding fields (`weddingDate`, `timezone`, `createdByUserId`).
+- Transaction-backed wedding and initial membership creation.
+- Root-route session routing and deep-link preservation through login.
+- Same-origin validation for login deep links, including backslash and encoded-backslash rejection.
+
+**Routes:** `/login`, `/register`, `/onboarding`, `/dashboard`
+
+**API routes:** `/api/auth/register`, `/api/auth/login`, `/api/auth/logout`, `/api/auth/me`, `/api/weddings`, `/api/weddings/current`
+
+**Notes:** MongoDB configuration is required to exercise the flow. Existing legacy wedding records are read with compatibility fallbacks; new records use the documented schema. Password recovery, membership invitations, and role-management screens remain future milestones.
+
 ## Verification
 
 The dashboard implementation was verified with:
@@ -58,7 +86,10 @@ The dashboard implementation was verified with:
 - Targeted ESLint for the dashboard page: passed.
 - Production build: passed.
 - Browser rendering check at `/dashboard`: passed.
-- Automated tests: no test files exist yet.
+- Automated tests: authentication schema unit tests pass; broader integration and end-to-end coverage is still pending.
+- Authentication hardening tests: safe and unsafe login redirect cases are covered; 6 unit tests pass.
+
+For the authentication milestone, targeted TypeScript and ESLint checks passed, and the production build passed. The build no longer emits duplicate-index warnings for the new auth schemas.
 
 The repository-wide lint command currently reports existing generated `.next` output because the lint configuration does not exclude that directory.
 

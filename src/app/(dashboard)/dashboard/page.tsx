@@ -15,10 +15,12 @@ import {
   Users,
   WalletCards,
 } from "lucide-react";
+import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/auth/session";
+import { getCurrentWedding } from "@/modules/wedding/services/wedding-service";
+import { LogoutButton } from "@/components/auth/auth-forms";
 
 type UserRole = "admin" | "manager";
-
-const currentUserRole: UserRole = "admin";
 
 const events = [
   {
@@ -72,7 +74,21 @@ function StatusPill({ status }: { status: string }) {
   );
 }
 
-export default function DashboardPage() {
+export const dynamic = "force-dynamic";
+
+export default async function DashboardPage() {
+  const user = await getCurrentUser();
+  if (!user) {
+    redirect("/login");
+  }
+
+  const wedding = await getCurrentWedding(user.id);
+  if (!wedding) {
+    redirect("/onboarding" as never);
+  }
+
+  const currentUserRole: UserRole = wedding.role;
+
   return (
     <div className="min-h-screen bg-[#fcf9f6] text-[#261d1a]">
       <div className="mx-auto flex min-h-screen max-w-[1600px]">
@@ -104,13 +120,13 @@ export default function DashboardPage() {
             ))}
           </nav>
 
-          <a
-            className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-[#716560] hover:bg-[#f8f3ef]"
-            href="/dashboard/settings"
-          >
-            <Settings size={18} />
-            Settings
-          </a>
+          <div className="space-y-1">
+            <a className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-[#716560] hover:bg-[#f8f3ef]" href="/dashboard/settings">
+              <Settings size={18} />
+              Settings
+            </a>
+            <LogoutButton />
+          </div>
         </aside>
 
         <main className="min-w-0 flex-1">
